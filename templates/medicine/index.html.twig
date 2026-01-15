@@ -1,0 +1,59 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Medicines - Medicine Inventory Tracker{% endblock %}
+
+{% block body %}
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <h1>Medicines</h1>
+        <a href="{{ path('app_medicine_new') }}" class="btn btn-success">Add New Medicine</a>
+    </div>
+
+    <div class="card">
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Manufacturer</th>
+                    <th>Unit Price</th>
+                    <th>Current Stock</th>
+                    <th>Low Stock Threshold</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for medicine in medicines %}
+                    <tr>
+                        <td><strong>{{ medicine.name }}</strong></td>
+                        <td>{{ medicine.manufacturer ?? 'N/A' }}</td>
+                        <td>${{ medicine.unitPrice ?? '0.00' }}</td>
+                        <td>
+                            {% set totalQty = medicine.totalQuantity %}
+                            {% if totalQty <= medicine.lowStockThreshold %}
+                                <span class="badge badge-danger">{{ totalQty }}</span>
+                            {% else %}
+                                <span class="badge badge-success">{{ totalQty }}</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ medicine.lowStockThreshold }}</td>
+                        <td>
+                            {% if medicine.isLowStock %}
+                                <span class="badge badge-warning">Low Stock</span>
+                            {% else %}
+                                <span class="badge badge-success">In Stock</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <a href="{{ path('app_medicine_show', {id: medicine.id}) }}" class="btn">View</a>
+                            <a href="{{ path('app_medicine_edit', {id: medicine.id}) }}" class="btn">Edit</a>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="7">No medicines found. <a href="{{ path('app_medicine_new') }}">Create one</a>.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

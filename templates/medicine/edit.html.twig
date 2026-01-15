@@ -1,0 +1,17 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit Medicine - Medicine Inventory Tracker{% endblock %}
+
+{% block body %}
+    <h1>Edit Medicine</h1>
+
+    <div class="card">
+        {{ form_start(form) }}
+            {{ form_widget(form) }}
+            <div style="margin-top: 1rem;">
+                <button type="submit" class="btn btn-success">Update Medicine</button>
+                <a href="{{ path('app_medicine_show', {id: medicine.id}) }}" class="btn">Cancel</a>
+            </div>
+        {{ form_end(form) }}
+    </div>
+{% endblock %}

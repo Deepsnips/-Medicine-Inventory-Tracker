@@ -1,0 +1,58 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Batches - Medicine Inventory Tracker{% endblock %}
+
+{% block body %}
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <h1>Batches</h1>
+        <div>
+            <a href="{{ path('app_batch_new') }}" class="btn btn-success">Add New Batch</a>
+            <a href="{{ path('app_batch_expired') }}" class="btn btn-danger">Expired Batches</a>
+            <a href="{{ path('app_batch_expiring_soon') }}" class="btn btn-warning">Expiring Soon</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <table>
+            <thead>
+                <tr>
+                    <th>Batch Number</th>
+                    <th>Medicine</th>
+                    <th>Quantity</th>
+                    <th>Expiry Date</th>
+                    <th>Manufacture Date</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for batch in batches %}
+                    <tr>
+                        <td><strong>{{ batch.batchNumber }}</strong></td>
+                        <td>{{ batch.medicine.name }}</td>
+                        <td>{{ batch.quantity }}</td>
+                        <td>{{ batch.expiryDate|date('Y-m-d') }}</td>
+                        <td>{{ batch.manufactureDate ? batch.manufactureDate|date('Y-m-d') : 'N/A' }}</td>
+                        <td>
+                            {% if batch.isExpired %}
+                                <span class="badge badge-danger">Expired ({{ batch.daysUntilExpiry|abs }} days)</span>
+                            {% elseif batch.isExpiringSoon %}
+                                <span class="badge badge-warning">Expiring in {{ batch.daysUntilExpiry }} days</span>
+                            {% else %}
+                                <span class="badge badge-success">Active</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <a href="{{ path('app_batch_show', {id: batch.id}) }}" class="btn">View</a>
+                            <a href="{{ path('app_batch_edit', {id: batch.id}) }}" class="btn">Edit</a>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="7">No batches found. <a href="{{ path('app_batch_new') }}">Create one</a>.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

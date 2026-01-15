@@ -1,0 +1,53 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Stock Movements - Medicine Inventory Tracker{% endblock %}
+
+{% block body %}
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <h1>Stock Movements</h1>
+        <a href="{{ path('app_stock_movement_new') }}" class="btn btn-success">Record New Movement</a>
+    </div>
+
+    <div class="card">
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Type</th>
+                    <th>Medicine</th>
+                    <th>Quantity</th>
+                    <th>Batch Number</th>
+                    <th>Supplier</th>
+                    <th>Notes</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for movement in stock_movements %}
+                    <tr>
+                        <td>{{ movement.createdAt|date('Y-m-d H:i') }}</td>
+                        <td>
+                            {% if movement.type == 'in' %}
+                                <span class="badge badge-success">Stock In</span>
+                            {% else %}
+                                <span class="badge badge-danger">Stock Out</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ movement.medicine.name }}</td>
+                        <td>{{ movement.quantity }}</td>
+                        <td>{{ movement.batchNumber ?? (movement.batch ? movement.batch.batchNumber : 'N/A') }}</td>
+                        <td>{{ movement.supplier ? movement.supplier.name : 'N/A' }}</td>
+                        <td>{{ movement.notes ?? 'N/A' }}</td>
+                        <td>
+                            <a href="{{ path('app_stock_movement_show', {id: movement.id}) }}" class="btn">View</a>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="8">No stock movements found. <a href="{{ path('app_stock_movement_new') }}">Record one</a>.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

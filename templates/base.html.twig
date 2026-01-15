@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>{% block title %}Medicine Inventory & Expiry Tracker{% endblock %}</title>
+        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>💊</text></svg>">
+        {% block stylesheets %}
+        <style>
+            * { margin: 0; padding: 0; box-sizing: border-box; }
+            body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif; background: #f5f5f5; }
+            .navbar { background: #2c3e50; color: white; padding: 1rem 2rem; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+            .navbar h1 { display: inline-block; margin-right: 2rem; font-size: 1.5rem; }
+            .navbar nav { display: inline-block; }
+            .navbar a { color: white; text-decoration: none; margin: 0 1rem; padding: 0.5rem 1rem; border-radius: 4px; transition: background 0.3s; }
+            .navbar a:hover { background: #34495e; }
+            .container { max-width: 1200px; margin: 2rem auto; padding: 0 2rem; }
+            .card { background: white; border-radius: 8px; padding: 1.5rem; margin-bottom: 1.5rem; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+            .btn { display: inline-block; padding: 0.5rem 1rem; background: #3498db; color: white; text-decoration: none; border-radius: 4px; border: none; cursor: pointer; transition: background 0.3s; }
+            .btn:hover { background: #2980b9; }
+            .btn-success { background: #27ae60; }
+            .btn-success:hover { background: #229954; }
+            .btn-danger { background: #e74c3c; }
+            .btn-danger:hover { background: #c0392b; }
+            .btn-warning { background: #f39c12; }
+            .btn-warning:hover { background: #e67e22; }
+            table { width: 100%; border-collapse: collapse; }
+            th, td { padding: 0.75rem; text-align: left; border-bottom: 1px solid #ddd; }
+            th { background: #ecf0f1; font-weight: 600; }
+            tr:hover { background: #f8f9fa; }
+            .alert { padding: 1rem; border-radius: 4px; margin-bottom: 1rem; }
+            .alert-success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+            .alert-error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+            .alert-warning { background: #fff3cd; color: #856404; border: 1px solid #ffeaa7; }
+            .form-group { margin-bottom: 1rem; }
+            .form-group label { display: block; margin-bottom: 0.5rem; font-weight: 600; }
+            .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px; font-size: 1rem; }
+            .form-group textarea { min-height: 100px; }
+            .badge { display: inline-block; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.875rem; font-weight: 600; }
+            .badge-danger { background: #e74c3c; color: white; }
+            .badge-warning { background: #f39c12; color: white; }
+            .badge-success { background: #27ae60; color: white; }
+            .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+            .stat-card { background: white; padding: 1.5rem; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+            .stat-card h3 { font-size: 2rem; color: #3498db; margin-bottom: 0.5rem; }
+            .stat-card p { color: #7f8c8d; }
+        </style>
+        {% endblock %}
+
+        {% block javascripts %}
+        {% endblock %}
+    </head>
+    <body>
+        <div class="navbar">
+            <h1>💊 Medicine Inventory Tracker</h1>
+            <nav>
+                <a href="{{ path('app_dashboard') }}">Dashboard</a>
+                <a href="{{ path('app_medicine_index') }}">Medicines</a>
+                <a href="{{ path('app_supplier_index') }}">Suppliers</a>
+                <a href="{{ path('app_batch_index') }}">Batches</a>
+                <a href="{{ path('app_stock_movement_index') }}">Stock Movements</a>
+            </nav>
+        </div>
+        <div class="container">
+            {% for message in app.flashes('success') %}
+                <div class="alert alert-success">{{ message }}</div>
+            {% endfor %}
+            {% for message in app.flashes('error') %}
+                <div class="alert alert-error">{{ message }}</div>
+            {% endfor %}
+            {% block body %}{% endblock %}
+        </div>
+    </body>
+</html>

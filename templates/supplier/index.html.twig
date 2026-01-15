@@ -1,0 +1,42 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Suppliers - Medicine Inventory Tracker{% endblock %}
+
+{% block body %}
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <h1>Suppliers</h1>
+        <a href="{{ path('app_supplier_new') }}" class="btn btn-success">Add New Supplier</a>
+    </div>
+
+    <div class="card">
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Contact Person</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for supplier in suppliers %}
+                    <tr>
+                        <td><strong>{{ supplier.name }}</strong></td>
+                        <td>{{ supplier.contactPerson ?? 'N/A' }}</td>
+                        <td>{{ supplier.email ?? 'N/A' }}</td>
+                        <td>{{ supplier.phone ?? 'N/A' }}</td>
+                        <td>
+                            <a href="{{ path('app_supplier_show', {id: supplier.id}) }}" class="btn">View</a>
+                            <a href="{{ path('app_supplier_edit', {id: supplier.id}) }}" class="btn">Edit</a>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="5">No suppliers found. <a href="{{ path('app_supplier_new') }}">Create one</a>.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

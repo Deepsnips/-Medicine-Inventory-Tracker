@@ -1,0 +1,50 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Stock Movement Details - Medicine Inventory Tracker{% endblock %}
+
+{% block body %}
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <h1>Stock Movement Details</h1>
+        <a href="{{ path('app_stock_movement_index') }}" class="btn">Back to List</a>
+    </div>
+
+    <div class="card">
+        <h2>Movement Information</h2>
+        <table>
+            <tr>
+                <th>Type</th>
+                <td>
+                    {% if stock_movement.type == 'in' %}
+                        <span class="badge badge-success">Stock In</span>
+                    {% else %}
+                        <span class="badge badge-danger">Stock Out</span>
+                    {% endif %}
+                </td>
+            </tr>
+            <tr>
+                <th>Medicine</th>
+                <td>{{ stock_movement.medicine.name }}</td>
+            </tr>
+            <tr>
+                <th>Quantity</th>
+                <td>{{ stock_movement.quantity }}</td>
+            </tr>
+            <tr>
+                <th>Batch Number</th>
+                <td>{{ stock_movement.batchNumber ?? (stock_movement.batch ? stock_movement.batch.batchNumber : 'N/A') }}</td>
+            </tr>
+            <tr>
+                <th>Supplier</th>
+                <td>{{ stock_movement.supplier ? stock_movement.supplier.name : 'N/A' }}</td>
+            </tr>
+            <tr>
+                <th>Notes</th>
+                <td>{{ stock_movement.notes ?? 'N/A' }}</td>
+            </tr>
+            <tr>
+                <th>Date</th>
+                <td>{{ stock_movement.createdAt|date('Y-m-d H:i:s') }}</td>
+            </tr>
+        </table>
+    </div>
+{% endblock %}

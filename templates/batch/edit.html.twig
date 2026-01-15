@@ -1,0 +1,17 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit Batch - Medicine Inventory Tracker{% endblock %}
+
+{% block body %}
+    <h1>Edit Batch</h1>
+
+    <div class="card">
+        {{ form_start(form) }}
+            {{ form_widget(form) }}
+            <div style="margin-top: 1rem;">
+                <button type="submit" class="btn btn-success">Update Batch</button>
+                <a href="{{ path('app_batch_show', {id: batch.id}) }}" class="btn">Cancel</a>
+            </div>
+        {{ form_end(form) }}
+    </div>
+{% endblock %}

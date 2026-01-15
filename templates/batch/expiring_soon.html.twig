@@ -1,0 +1,43 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Expiring Soon Batches - Medicine Inventory Tracker{% endblock %}
+
+{% block body %}
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <h1>⚠️ Expiring Soon (within 30 days)</h1>
+        <a href="{{ path('app_batch_index') }}" class="btn">Back to All Batches</a>
+    </div>
+
+    <div class="card">
+        {% if batches|length > 0 %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Batch Number</th>
+                        <th>Medicine</th>
+                        <th>Quantity</th>
+                        <th>Expiry Date</th>
+                        <th>Days Until Expiry</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for batch in batches %}
+                        <tr>
+                            <td><strong>{{ batch.batchNumber }}</strong></td>
+                            <td>{{ batch.medicine.name }}</td>
+                            <td>{{ batch.quantity }}</td>
+                            <td>{{ batch.expiryDate|date('Y-m-d') }}</td>
+                            <td><span class="badge badge-warning">{{ batch.daysUntilExpiry }} days</span></td>
+                            <td>
+                                <a href="{{ path('app_batch_show', {id: batch.id}) }}" class="btn">View</a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>No batches expiring soon. Great!</p>
+        {% endif %}
+    </div>
+{% endblock %}

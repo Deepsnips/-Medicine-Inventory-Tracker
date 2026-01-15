@@ -1,0 +1,154 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Dashboard - Medicine Inventory Tracker{% endblock %}
+
+{% block body %}
+    <h1>Dashboard</h1>
+
+    <div class="stats">
+        <div class="stat-card">
+            <h3>{{ medicines|length }}</h3>
+            <p>Total Medicines</p>
+        </div>
+        <div class="stat-card">
+            <h3>{{ lowStockMedicines|length }}</h3>
+            <p>Low Stock Items</p>
+        </div>
+        <div class="stat-card">
+            <h3>{{ expiredBatches|length }}</h3>
+            <p>Expired Batches</p>
+        </div>
+        <div class="stat-card">
+            <h3>{{ expiringSoonBatches|length }}</h3>
+            <p>Expiring Soon (30 days)</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>⚠️ Low Stock Warnings</h2>
+        {% if lowStockMedicines|length > 0 %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Medicine</th>
+                        <th>Current Stock</th>
+                        <th>Threshold</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for medicine in lowStockMedicines %}
+                        <tr>
+                            <td>{{ medicine.name }}</td>
+                            <td><span class="badge badge-danger">{{ medicine.totalQuantity }}</span></td>
+                            <td>{{ medicine.lowStockThreshold }}</td>
+                            <td><a href="{{ path('app_medicine_show', {id: medicine.id}) }}" class="btn">View Details</a></td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>No low stock warnings. All medicines are well stocked!</p>
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <h2>🚨 Expiry Alerts</h2>
+        <h3>Expired Batches</h3>
+        {% if expiredBatches|length > 0 %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Batch Number</th>
+                        <th>Medicine</th>
+                        <th>Quantity</th>
+                        <th>Expiry Date</th>
+                        <th>Days Expired</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for batch in expiredBatches %}
+                        <tr>
+                            <td>{{ batch.batchNumber }}</td>
+                            <td>{{ batch.medicine.name }}</td>
+                            <td>{{ batch.quantity }}</td>
+                            <td>{{ batch.expiryDate|date('Y-m-d') }}</td>
+                            <td><span class="badge badge-danger">{{ batch.daysUntilExpiry|abs }} days</span></td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>No expired batches.</p>
+        {% endif %}
+
+        <h3 style="margin-top: 2rem;">Expiring Soon (within 30 days)</h3>
+        {% if expiringSoonBatches|length > 0 %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Batch Number</th>
+                        <th>Medicine</th>
+                        <th>Quantity</th>
+                        <th>Expiry Date</th>
+                        <th>Days Until Expiry</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for batch in expiringSoonBatches %}
+                        <tr>
+                            <td>{{ batch.batchNumber }}</td>
+                            <td>{{ batch.medicine.name }}</td>
+                            <td>{{ batch.quantity }}</td>
+                            <td>{{ batch.expiryDate|date('Y-m-d') }}</td>
+                            <td><span class="badge badge-warning">{{ batch.daysUntilExpiry }} days</span></td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>No batches expiring soon.</p>
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <h2>Recent Stock Movements</h2>
+        {% if recentMovements|length > 0 %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Type</th>
+                        <th>Medicine</th>
+                        <th>Quantity</th>
+                        <th>Batch</th>
+                        <th>Supplier</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for movement in recentMovements %}
+                        <tr>
+                            <td>{{ movement.createdAt|date('Y-m-d H:i') }}</td>
+                            <td>
+                                {% if movement.type == 'in' %}
+                                    <span class="badge badge-success">Stock In</span>
+                                {% else %}
+                                    <span class="badge badge-danger">Stock Out</span>
+                                {% endif %}
+                            </td>
+                            <td>{{ movement.medicine.name }}</td>
+                            <td>{{ movement.quantity }}</td>
+                            <td>{{ movement.batchNumber ?? (movement.batch ? movement.batch.batchNumber : 'N/A') }}</td>
+                            <td>{{ movement.supplier ? movement.supplier.name : 'N/A' }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>No stock movements yet.</p>
+        {% endif %}
+        <div style="margin-top: 1rem;">
+            <a href="{{ path('app_stock_movement_new') }}" class="btn btn-success">Record New Movement</a>
+        </div>
+    </div>
+{% endblock %}
